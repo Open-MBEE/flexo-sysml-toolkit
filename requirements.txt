@@ -1,0 +1,9 @@
+# Runtime deps are intentionally not in the wheel (mirrors flexo_syside_lib):
+# the conversion core needs only the sysmlv2 Python module (abi3 wheel built
+# with maturin from the toolkit's crates/sysmlv2-py). These are for the
+# Flexo committer/retriever and the test suite.
+git+https://github.com/Open-MBEE/sysmlv2-python-client.git@main
+requests
+pytest
+pytest_check
+pytest-timeout

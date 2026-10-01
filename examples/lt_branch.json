@@ -1,0 +1,115 @@
+[
+  {
+    "@id": "63b78f76-82bc-5935-811a-50a356579c68",
+    "@type": "Namespace",
+    "elementId": "63b78f76-82bc-5935-811a-50a356579c68",
+    "isImpliedIncluded": false,
+    "ownedRelationship": [
+      {
+        "@id": "5bc22df3-3812-5364-84b1-960d116dbc98"
+      }
+    ]
+  },
+  {
+    "@id": "5bc22df3-3812-5364-84b1-960d116dbc98",
+    "@type": "OwningMembership",
+    "elementId": "5bc22df3-3812-5364-84b1-960d116dbc98",
+    "isImplied": false,
+    "isImpliedIncluded": false,
+    "ownedRelatedElement": [
+      {
+        "@id": "d721b6bf-a291-5c45-a38b-b2130d985575"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "63b78f76-82bc-5935-811a-50a356579c68"
+    },
+    "visibility": "public"
+  },
+  {
+    "@id": "d721b6bf-a291-5c45-a38b-b2130d985575",
+    "@type": "Package",
+    "declaredName": "pkg",
+    "elementId": "d721b6bf-a291-5c45-a38b-b2130d985575",
+    "isImpliedIncluded": false,
+    "ownedRelationship": [
+      {
+        "@id": "f4125da8-e557-54da-889f-9acf885923a8"
+      },
+      {
+        "@id": "1c49a001-6686-5570-bf98-d279ca16e6b0"
+      }
+    ],
+    "owningRelationship": {
+      "@id": "5bc22df3-3812-5364-84b1-960d116dbc98"
+    }
+  },
+  {
+    "@id": "f4125da8-e557-54da-889f-9acf885923a8",
+    "@type": "OwningMembership",
+    "elementId": "f4125da8-e557-54da-889f-9acf885923a8",
+    "isImplied": false,
+    "isImpliedIncluded": false,
+    "ownedRelatedElement": [
+      {
+        "@id": "fc92a650-be72-5165-a7e4-3edfb4cd2728"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "d721b6bf-a291-5c45-a38b-b2130d985575"
+    },
+    "visibility": "public"
+  },
+  {
+    "@id": "fc92a650-be72-5165-a7e4-3edfb4cd2728",
+    "@type": "PartUsage",
+    "declaredName": "p",
+    "elementId": "fc92a650-be72-5165-a7e4-3edfb4cd2728",
+    "isAbstract": false,
+    "isComposite": false,
+    "isConstant": false,
+    "isDerived": false,
+    "isEnd": false,
+    "isImpliedIncluded": false,
+    "isOrdered": false,
+    "isUnique": true,
+    "isVariation": false,
+    "owningRelationship": {
+      "@id": "f4125da8-e557-54da-889f-9acf885923a8"
+    }
+  },
+  {
+    "@id": "1c49a001-6686-5570-bf98-d279ca16e6b0",
+    "@type": "OwningMembership",
+    "elementId": "1c49a001-6686-5570-bf98-d279ca16e6b0",
+    "isImplied": false,
+    "isImpliedIncluded": false,
+    "ownedRelatedElement": [
+      {
+        "@id": "b550a9c0-0054-5055-91cc-8d757dc69bcf"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "d721b6bf-a291-5c45-a38b-b2130d985575"
+    },
+    "visibility": "public"
+  },
+  {
+    "@id": "b550a9c0-0054-5055-91cc-8d757dc69bcf",
+    "@type": "PartUsage",
+    "declaredName": "p1",
+    "elementId": "b550a9c0-0054-5055-91cc-8d757dc69bcf",
+    "isAbstract": false,
+    "isComposite": false,
+    "isConstant": false,
+    "isDerived": false,
+    "isEnd": false,
+    "isImpliedIncluded": false,
+    "isOrdered": false,
+    "isUnique": true,
+    "isVariation": false,
+    "owningRelationship": {
+      "@id": "1c49a001-6686-5570-bf98-d279ca16e6b0"
+    }
+  }
+]

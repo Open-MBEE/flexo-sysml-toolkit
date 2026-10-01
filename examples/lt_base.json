@@ -1,0 +1,78 @@
+[
+  {
+    "@id": "8f8400e8-5926-5506-8549-f8996185c5f0",
+    "@type": "Namespace",
+    "elementId": "8f8400e8-5926-5506-8549-f8996185c5f0",
+    "isImpliedIncluded": false,
+    "ownedRelationship": [
+      {
+        "@id": "d7eb7f16-e551-5230-b0af-62767f9d8a34"
+      }
+    ]
+  },
+  {
+    "@id": "d7eb7f16-e551-5230-b0af-62767f9d8a34",
+    "@type": "OwningMembership",
+    "elementId": "d7eb7f16-e551-5230-b0af-62767f9d8a34",
+    "isImplied": false,
+    "isImpliedIncluded": false,
+    "ownedRelatedElement": [
+      {
+        "@id": "7ae901c9-91e4-56a2-844c-25e4e8e6da8d"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "8f8400e8-5926-5506-8549-f8996185c5f0"
+    },
+    "visibility": "public"
+  },
+  {
+    "@id": "7ae901c9-91e4-56a2-844c-25e4e8e6da8d",
+    "@type": "Package",
+    "declaredName": "pkg",
+    "elementId": "7ae901c9-91e4-56a2-844c-25e4e8e6da8d",
+    "isImpliedIncluded": false,
+    "ownedRelationship": [
+      {
+        "@id": "10f3c503-7d58-5b71-91e0-366f77391b15"
+      }
+    ],
+    "owningRelationship": {
+      "@id": "d7eb7f16-e551-5230-b0af-62767f9d8a34"
+    }
+  },
+  {
+    "@id": "10f3c503-7d58-5b71-91e0-366f77391b15",
+    "@type": "OwningMembership",
+    "elementId": "10f3c503-7d58-5b71-91e0-366f77391b15",
+    "isImplied": false,
+    "isImpliedIncluded": false,
+    "ownedRelatedElement": [
+      {
+        "@id": "f2bc0758-9bb1-5f46-b26d-b3c447401b60"
+      }
+    ],
+    "owningRelatedElement": {
+      "@id": "7ae901c9-91e4-56a2-844c-25e4e8e6da8d"
+    },
+    "visibility": "public"
+  },
+  {
+    "@id": "f2bc0758-9bb1-5f46-b26d-b3c447401b60",
+    "@type": "PartUsage",
+    "declaredName": "p",
+    "elementId": "f2bc0758-9bb1-5f46-b26d-b3c447401b60",
+    "isAbstract": false,
+    "isComposite": false,
+    "isConstant": false,
+    "isDerived": false,
+    "isEnd": false,
+    "isImpliedIncluded": false,
+    "isOrdered": false,
+    "isUnique": true,
+    "isVariation": false,
+    "owningRelationship": {
+      "@id": "10f3c503-7d58-5b71-91e0-366f77391b15"
+    }
+  }
+]

@@ -1,0 +1,13 @@
+flexo-sysml-toolkit
+===================
+
+Copyright 2026 Planetary Utilities, Inc.
+
+This product is contributed by Planetary Utilities to the OpenMBEE
+community and is licensed under the Apache License, Version 2.0.
+
+This product bundles, in source builds and Docker images, the following
+third-party components. Each retains its own license terms; the
+attributions below comply with the upstream license obligations.
+
+
