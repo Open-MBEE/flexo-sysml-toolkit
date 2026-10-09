@@ -103,6 +103,7 @@ def convert_json_to_text(
     *,
     split: bool = False,
     lib: str | None = None,
+    minimize_qualifications: bool = False,
 ) -> list[tuple[str, str]]:
     """Convert interchange JSON to textual notation.
 
@@ -114,6 +115,11 @@ def convert_json_to_text(
     text) pair per root namespace — unit names follow the root namespace
     names (Flexo convention), falling back to document-N.sysml for unnamed
     roots.
+
+    With minimize_qualifications=True every reference is respelled with
+    the shortest name that still resolves to the same element (the CLI's
+    `convert --min-qual`), so a feature chain reads `a.b.c` instead of
+    `$::P::a.$::P::a::b.c`. Declarations and element ids are untouched.
     """
     module = require_module()
     lib = lib if lib is not None else stdlib_dir()
@@ -121,6 +127,13 @@ def convert_json_to_text(
         session = module.Session.from_interchange_json(elements_json, lib=lib)
     except (ValueError, RuntimeError) as exc:
         raise SysmlV2EngineError(f"sysmlv2 JSON lift failed: {exc}") from exc
+    if minimize_qualifications:
+        try:
+            session.minimize_qualifications()
+        except (ValueError, RuntimeError) as exc:
+            raise SysmlV2EngineError(
+                f"sysmlv2 minimal-qualification pass failed: {exc}"
+            ) from exc
     units = session.units()
     if not split:
         return [("", "\n".join(text for _index, _name, text in units))]

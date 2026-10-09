@@ -25,6 +25,7 @@ def retrieve_latest_sysml_full_model(
     base_url: Optional[str] = None,
     bearer_token: Optional[str] = None,
     verbose: bool = True,
+    minimize_qualifications: bool = False,
 ) -> tuple[tuple[str, object] | None, list[str]]:
     """Retrieve the latest full SysML v2 model snapshot for a given project.
 
@@ -41,6 +42,9 @@ def retrieve_latest_sysml_full_model(
             (``FLEXO_URL`` / ``FLEXO_API_KEY``).
         bearer_token: Bearer credential, including the ``Bearer `` prefix.
         verbose: If True, print diagnostic information to stdout.
+        minimize_qualifications: Print references with their shortest
+            resolving names instead of fully qualified ones (see
+            :func:`~sysmlv2_flexo_bridge.serde.convert_json_to_sysml_textual`).
 
     Returns:
         ``((sysml_text, model), warnings)`` as produced by
@@ -78,6 +82,8 @@ def retrieve_latest_sysml_full_model(
 
     # --- Model retrieval ---
     elements = client.list_elements(project_id, latest_commit_id)
-    (sysml_text, model), warnings = convert_json_to_sysml_textual(elements)
+    (sysml_text, model), warnings = convert_json_to_sysml_textual(
+        elements, minimize_qualifications=minimize_qualifications
+    )
 
     return (sysml_text, model), warnings
