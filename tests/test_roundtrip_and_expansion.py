@@ -74,6 +74,33 @@ def test_serialize_deserialize_string_input():
     assert sysml_text is not None
 
 
+CHAIN_SRC = """
+package Chains {
+    part def Engine { attribute thrust; }
+    part def Lander { part engine : Engine; }
+    part lander : Lander;
+    attribute liftoffThrust = lander.engine.thrust;
+}
+"""
+
+
+def test_json_to_text_minimize_qualifications_shortens_feature_chains():
+    _payload, raw_json = convert_sysml_string_textual_to_json(
+        sysml_model_string=CHAIN_SRC, minimal=False
+    )
+    data = json.loads(raw_json)
+
+    (qualified, _model), _warnings = convert_json_to_sysml_textual(data)
+    (minimized, _model), warnings = convert_json_to_sysml_textual(
+        data, minimize_qualifications=True
+    )
+
+    assert "$::" in qualified
+    assert "liftoffThrust = lander.engine.thrust;" in minimized
+    assert "$::Chains::" not in minimized
+    assert not warnings
+
+
 def test_convert_sysml_models_textual_to_json_matches_file_based_multi_conversion():
     model_file_paths = [
         MULTI_NAMESPACE_DIR / "FlashlightStarterModel.sysml",

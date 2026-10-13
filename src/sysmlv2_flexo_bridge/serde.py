@@ -338,6 +338,7 @@ def convert_json_to_sysml_textual(
     json_flexo: Any,
     debug: bool = False,
     make_root_namespace_first: bool = False,
+    minimize_qualifications: bool = False,
 ) -> tuple[tuple[str, Any] | None, list[str]]:
     """Convert Flexo interchange JSON back to textual SysML v2 notation.
 
@@ -356,6 +357,10 @@ def convert_json_to_sysml_textual(
         make_root_namespace_first: Reorder via
             :func:`make_root_namespace_first_legacy` before converting
             (legacy timestamp-stamped payloads only).
+        minimize_qualifications: Print each reference with the shortest
+            name that still resolves to the same element, instead of the
+            fully qualified ``$::…`` spelling (see
+            :func:`~sysmlv2_flexo_bridge._engine.convert_json_to_text`).
 
     Returns:
         ``((sysml_text, model), warnings)`` on success, where `sysml_text`
@@ -397,6 +402,7 @@ def convert_json_to_sysml_textual(
     try:
         documents = _engine.convert_json_to_text(
             json.dumps(elements, ensure_ascii=False),
+            minimize_qualifications=minimize_qualifications,
         )
     except _engine.SysmlV2EngineError as exc:
         captured_warnings.append(f"Deserialization failed: {exc}")
