@@ -44,7 +44,7 @@ def _is_root_namespace(element: Any) -> bool:
     return (
         isinstance(element, dict)
         and element.get(ELEMENT_TYPE_KEY) == "Namespace"
-        and "owningRelationship" not in element
+        and element.get("owningRelationship") is None
     )
 
 

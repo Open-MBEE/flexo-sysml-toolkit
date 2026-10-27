@@ -115,7 +115,7 @@ def apply_root_namespace_name(
     for element in full_json_elements:
         if (
             element.get(ELEMENT_TYPE_KEY) == "Namespace"
-            and "owningRelationship" not in element
+            and element.get("owningRelationship") is None
         ):
             element["qualifiedName"] = root_name
             break

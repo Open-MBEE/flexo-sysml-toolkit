@@ -211,12 +211,12 @@ class JsonModel:
 
     @property
     def root_namespaces(self) -> list[JsonElement]:
-        """Every root namespace (``Namespace`` without ``owningRelationship``)."""
+        """Every root namespace (``Namespace`` whose ``owningRelationship`` is absent or null)."""
         return [
             element
             for element in self._elements
             if element.element_type == "Namespace"
-            and "owningRelationship" not in element.data
+            and element.data.get("owningRelationship") is None
         ]
 
     @property
