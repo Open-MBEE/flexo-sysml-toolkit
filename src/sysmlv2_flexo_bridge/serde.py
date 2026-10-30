@@ -52,7 +52,7 @@ def make_root_namespace_first_legacy(json_str: str) -> str:
         if isinstance(element, dict):
             if (
                 element.get(ELEMENT_TYPE_KEY) == "Namespace"
-                and "owningRelationship" not in element
+                and element.get("owningRelationship") is None
             ):
                 current = element.get("qualifiedName", None)
                 if current is None:
@@ -101,7 +101,7 @@ def _is_root_namespace(element: Any) -> bool:
     return (
         isinstance(element, dict)
         and element.get(ELEMENT_TYPE_KEY) == "Namespace"
-        and "owningRelationship" not in element
+        and element.get("owningRelationship") is None
     )
 
 

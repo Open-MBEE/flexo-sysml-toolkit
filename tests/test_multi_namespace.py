@@ -152,3 +152,24 @@ def test_convert_json_to_sysml_textual_multi_namespace_returns_tuple_per_root():
 def test_find_root_namespaces_rejects_missing_root():
     with pytest.raises(ValueError, match="No root namespace found"):
         find_root_namespaces([{"@type": "PartDefinition"}])
+
+
+def test_find_root_namespaces_accepts_null_owning_relationship():
+    # Servers that emit the full key set (flexo-sysmlv2-rs) send the root with
+    # "owningRelationship": null instead of omitting the key.
+    data = [
+        {"@id": "ns-1", "@type": "Namespace", "owningRelationship": None},
+        {"@id": "ns-2", "@type": "Namespace", "owningRelationship": {"@id": "rel-1"}},
+    ]
+    assert [root["@id"] for _, root in find_root_namespaces(data)] == ["ns-1"]
+
+
+def test_json_model_root_node_accepts_null_owning_relationship():
+    from sysmlv2_flexo_bridge.model_walk import JsonModel
+
+    model = JsonModel([
+        {"@id": "ns-1", "@type": "Namespace", "owningRelationship": None},
+        {"@id": "ns-2", "@type": "Namespace", "owningRelationship": {"@id": "rel-1"}},
+    ])
+    assert [ns.data["@id"] for ns in model.root_namespaces] == ["ns-1"]
+    assert model.root_node.data["@id"] == "ns-1"
