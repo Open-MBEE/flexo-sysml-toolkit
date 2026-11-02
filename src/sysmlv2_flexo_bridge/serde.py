@@ -367,6 +367,10 @@ def convert_json_to_sysml_textual(
         is the recreated notation and `model` is a
         :class:`~sysmlv2_flexo_bridge.model_walk.JsonModel` over the input
         elements (with `sysml_text` attached for expression evaluation).
+        Derived properties the input omits or leaves empty (a store may
+        serve ``ownedElement`` or ``partDefinition`` as ``[]``) are filled
+        from the engine's full form of the same model, so the walks see
+        the model's children and types either way.
         On conversion failure, ``(None, warnings)`` with the failure
         described in `warnings`.
 
@@ -400,7 +404,7 @@ def convert_json_to_sysml_textual(
     elements = _normalize_json_input(elements)
 
     try:
-        documents = _engine.convert_json_to_text(
+        documents, derived = _engine.convert_json_to_text_and_full(
             json.dumps(elements, ensure_ascii=False),
             minimize_qualifications=minimize_qualifications,
         )
@@ -409,5 +413,5 @@ def convert_json_to_sysml_textual(
         return None, captured_warnings
 
     sysml_text = "\n".join(text for _name, text in documents)
-    model = JsonModel(elements, sysml_text)
+    model = JsonModel(elements, sysml_text, derived=derived)
     return (sysml_text, model), captured_warnings

@@ -160,6 +160,37 @@ class JsonElement:
         return f"JsonElement({self.element_type}, {self.name or self.element_id})"
 
 
+def _fill_derived(elements: list[dict[str, Any]], derived: list[dict[str, Any]]) -> None:
+    """Fill, in place, the properties each element omits or leaves empty.
+
+    The walks read derived properties (``ownedElement``, ``partDefinition``,
+    a redefinition's effective ``name``). A store may serve those empty and
+    keep only what they derive from (``ownedRelationship`` and the
+    relationships it owns), so the walk would see no children and no types.
+    `derived` is the engine's full form of the same model: each element
+    takes from its namesake (same ``@id``) every property it lacks or holds
+    as an empty list, where the engine's value is not empty. Values the
+    payload carries are kept, and nothing is filled with ``null``.
+    """
+    by_id = {
+        element.get("@id"): element
+        for element in derived
+        if isinstance(element, dict) and element.get("@id")
+    }
+    for element in elements:
+        if not isinstance(element, dict):
+            continue
+        full = by_id.get(element.get("@id"))
+        if not full:
+            continue
+        for key, value in full.items():
+            if value is None or value == [] or value == "":
+                continue
+            current = element.get(key)
+            if key not in element or current is None or current == []:
+                element[key] = value
+
+
 class JsonModel:
     """Interchange-JSON model: element index plus the recreated textual form.
 
@@ -172,7 +203,12 @@ class JsonModel:
     member of its result pair.
     """
 
-    def __init__(self, elements: list[dict[str, Any]], sysml_text: str | None = None):
+    def __init__(
+        self,
+        elements: list[dict[str, Any]],
+        sysml_text: str | None = None,
+        derived: list[dict[str, Any]] | None = None,
+    ):
         """Index interchange elements, optionally attaching the textual form.
 
         Args:
@@ -180,7 +216,12 @@ class JsonModel:
                 entries are ignored). Held by reference.
             sysml_text: The model's textual notation, when known; required
                 only for expression evaluation.
+            derived: The engine's full form of the same model (see
+                :func:`_fill_derived`), filling the properties `elements`
+                omits or leaves empty.
         """
+        if derived:
+            _fill_derived(elements, derived)
         self._elements = [
             JsonElement(element, self)
             for element in elements
