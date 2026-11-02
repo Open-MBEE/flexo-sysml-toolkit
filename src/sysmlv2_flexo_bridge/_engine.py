@@ -121,12 +121,44 @@ def convert_json_to_text(
     `convert --min-qual`), so a feature chain reads `a.b.c` instead of
     `$::P::a.$::P::a::b.c`. Declarations and element ids are untouched.
     """
+    documents, _full = convert_json_to_text_and_full(
+        elements_json,
+        split=split,
+        lib=lib,
+        minimize_qualifications=minimize_qualifications,
+        full=False,
+    )
+    return documents
+
+
+def convert_json_to_text_and_full(
+    elements_json: str,
+    *,
+    split: bool = False,
+    lib: str | None = None,
+    minimize_qualifications: bool = False,
+    full: bool = True,
+) -> tuple[list[tuple[str, str]], list[dict[str, Any]] | None]:
+    """Like :func:`convert_json_to_text`, plus the engine's full form of the same lift.
+
+    The full form carries every derived property (``ownedElement``,
+    ``partDefinition``, the effective ``name`` of a redefinition, …) as the
+    engine computes it from the model, whatever the payload carried. It is
+    emitted before minimal qualification, from the one session the text
+    comes from. ``None`` when `full` is false or the engine cannot emit it.
+    """
     module = require_module()
     lib = lib if lib is not None else stdlib_dir()
     try:
         session = module.Session.from_interchange_json(elements_json, lib=lib)
     except (ValueError, RuntimeError) as exc:
         raise SysmlV2EngineError(f"sysmlv2 JSON lift failed: {exc}") from exc
+    full_elements = None
+    if full:
+        try:
+            full_elements = json.loads(session.to_full_json(recover_refs=False))
+        except (ValueError, RuntimeError):
+            full_elements = None
     if minimize_qualifications:
         try:
             session.minimize_qualifications()
@@ -136,8 +168,8 @@ def convert_json_to_text(
             ) from exc
     units = session.units()
     if not split:
-        return [("", "\n".join(text for _index, _name, text in units))]
-    return [(name, text) for _index, name, text in units]
+        return [("", "\n".join(text for _index, _name, text in units))], full_elements
+    return [(name, text) for _index, name, text in units], full_elements
 
 
 def _render_value(value: Any) -> str:

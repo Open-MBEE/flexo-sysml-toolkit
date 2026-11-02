@@ -109,3 +109,52 @@ def test_expand_minimal_json_to_full_json_from_raw_list_preserves_root_name():
         if element["@type"] == "Namespace" and "owningRelationship" not in element
     ]
     assert roots[0]["qualifiedName"] == "alpha.sysml"
+
+
+GEOMETRY_SYSML = """
+package Geometry {
+    part def Component {
+        attribute tx;
+        part children : Component[0..*];
+    }
+    part def Context {
+        part geometryroot : Component {
+            part hub :> children {
+                attribute :>> tx = 1.5;
+            }
+        }
+    }
+}
+"""
+
+# Derived properties the walks read; a store may serve them as [] while
+# keeping the ownedRelationship structure they derive from.
+_WALK_DERIVED = ("ownedElement", "ownedMember", "ownedFeature", "feature",
+                 "partDefinition", "definition", "type")
+
+
+def test_walks_see_children_and_types_a_store_serves_empty():
+    from sysmlv2_flexo_bridge.api import (
+        convert_json_to_sysml_textual,
+        find_component_partusage,
+        find_partusage_by_definition,
+    )
+
+    payload, _ = convert_sysml_string_textual_to_json(GEOMETRY_SYSML)
+    elements = [record["payload"] for record in payload]
+    for element in elements:
+        for key in _WALK_DERIVED:
+            if key in element:
+                element[key] = []
+        if element["@type"] == "AttributeUsage" and not element.get("declaredName"):
+            element["name"] = None
+
+    (_, model), warnings = convert_json_to_sysml_textual(elements)
+    root = model.document.root_node
+
+    assert warnings == []
+    geometryroot = find_partusage_by_definition(root, "Component", usage_name="geometryroot")
+    assert geometryroot is not None
+    hub = find_component_partusage(root)
+    assert hub is not None and hub.name == "hub"
+    assert [a.name for a in hub.owned_elements if a.element_type == "AttributeUsage"] == ["tx"]
